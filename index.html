@@ -1,0 +1,816 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickShop - Online Shopping</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #faf9ff;
+    color: #21183b;
+}
+
+header {
+    background: white;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 12px #0001;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #5725d5;
+}
+
+nav a {
+    text-decoration: none;
+    color: #21183b;
+    margin: 0 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #7138df;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 18px;
+    font-weight: bold;
+}
+
+.primary {
+    background: #5725d5;
+    color: white;
+}
+
+.outline {
+    background: white;
+    color: #5725d5;
+    border: 1px solid #5725d5;
+}
+
+.hero {
+    min-height: 430px;
+    background: linear-gradient(120deg,#eee5ff,#f9edff);
+    padding: 65px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #5725d5;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #655c79;
+    margin-bottom: 25px;
+}
+
+.hero-image {
+    font-size: 150px;
+    background: #ffffffa6;
+    border-radius: 50%;
+    padding: 45px;
+}
+
+.section {
+    padding: 65px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 35px;
+    color: #5725d5;
+    margin-bottom: 10px;
+}
+
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+    padding: 25px 5%;
+}
+
+.benefit {
+    text-align: center;
+    padding: 22px 10px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #0000000a;
+}
+
+.benefit span {
+    font-size: 32px;
+}
+
+.benefit h3 {
+    margin: 10px 0;
+}
+
+.benefit p {
+    color: #777;
+    font-size: 13px;
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.filter {
+    background: #eee8ff;
+    color: #5725d5;
+}
+
+.filter.active {
+    background: #5725d5;
+    color: white;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 22px;
+}
+
+.product {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px #00000012;
+    transition: .3s;
+}
+
+.product:hover {
+    transform: translateY(-6px);
+}
+
+.product-img {
+    height: 175px;
+    background: #eee8ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 75px;
+}
+
+.product-info {
+    padding: 17px;
+}
+
+.product-info h3 {
+    margin-bottom: 10px;
+}
+
+.price {
+    color: #5725d5;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.add-btn {
+    width: 100%;
+    background: #5725d5;
+    color: white;
+    margin-top: 12px;
+}
+
+.about {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+    background: white;
+}
+
+.about-art {
+    flex: 1;
+    background: #eee8ff;
+    border-radius: 20px;
+    padding: 65px 20px;
+    text-align: center;
+    font-size: 110px;
+}
+
+.about-content {
+    flex: 1;
+}
+
+.about-content h2 {
+    font-size: 35px;
+    margin: 15px 0;
+    color: #5725d5;
+}
+
+.about-content p {
+    color: #777;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.offer {
+    margin: 30px 7%;
+    padding: 45px;
+    background: linear-gradient(120deg,#5725d5,#9b5bea);
+    color: white;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.offer h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.offer p {
+    margin-bottom: 20px;
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #0000000c;
+}
+
+.contact-form input,
+.contact-form textarea,
+.login-box input {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0 18px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    width: 100%;
+}
+
+footer {
+    background: #21143f;
+    color: white;
+    padding: 35px 7%;
+    text-align: center;
+}
+
+footer h2 {
+    color: #cbb4ff;
+    margin-bottom: 15px;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+footer p {
+    color: #ccc;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+/* Login and signup popup */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    background: #0009;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.login-box {
+    width: 350px;
+    max-width: 100%;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    position: relative;
+}
+
+.login-box h2 {
+    color: #5725d5;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: transparent;
+    font-size: 22px;
+}
+
+.login-box button[type="submit"] {
+    width: 100%;
+}
+
+.message {
+    color: green;
+    margin-top: 12px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.cart-count {
+    background: #eee8ff;
+    color: #5725d5;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+@media(max-width:900px) {
+    .products {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+}
+
+@media(max-width:650px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        text-align: center;
+        line-height: 2.5;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-image {
+        font-size: 90px;
+    }
+
+    .benefits {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .about {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="logo">🛍 QuickShop</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+        <span class="cart-count">🛒 <b id="cartCount">0</b></span>
+        <button class="outline" onclick="openModal('loginModal')">Login</button>
+        <button class="primary" onclick="openModal('signupModal')">Sign Up</button>
+    </div>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h4>🚀 Welcome to QuickShop</h4>
+
+        <h1>Shop Smart,<br>
+        <span>Live Better!</span></h1>
+
+        <p>
+            Discover amazing products at affordable prices.
+            Enjoy a simple and exciting shopping experience.
+            Fast delivery in just 10 minutes!
+        </p>
+
+        <a href="#products">
+            <button class="primary">Shop Now →</button>
+        </a>
+
+        <a href="#about">
+            <button class="outline">Learn More</button>
+        </a>
+
+    </div>
+
+    <div class="hero-image">🛒</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="benefits">
+
+    <div class="benefit">
+        <span>🚚</span>
+        <h3>Fast Delivery</h3>
+        <p>Quick delivery promise</p>
+    </div>
+
+    <div class="benefit">
+        <span>🔒</span>
+        <h3>Secure Shopping</h3>
+        <p>Shop with confidence</p>
+    </div>
+
+    <div class="benefit">
+        <span>🎧</span>
+        <h3>24/7 Support</h3>
+        <p>We're here to help</p>
+    </div>
+
+    <div class="benefit">
+        <span>⭐</span>
+        <h3>Best Quality</h3>
+        <p>Products you will love</p>
+    </div>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="section" id="products">
+
+    <div class="section-title">
+        <h2>Our Products</h2>
+        <p>Explore our popular collection</p>
+    </div>
+
+    <div class="filters">
+        <button class="filter active" data-category="All">All</button>
+        <button class="filter" data-category="Electronics">Electronics</button>
+        <button class="filter" data-category="Fashion">Fashion</button>
+        <button class="filter" data-category="Home">Home</button>
+    </div>
+
+    <div class="products" id="productList"></div>
+
+    <p id="emptyMessage" style="text-align:center;display:none;">
+        No products found.
+    </p>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section about" id="about">
+
+    <div class="about-art">🛍️</div>
+
+    <div class="about-content">
+
+        <h2>About QuickShop</h2>
+
+        <p>
+            Welcome to QuickShop, your online shopping destination.
+            We make shopping simple and enjoyable by bringing
+            your favourite products together in one place.
+        </p>
+
+        <p>
+            Explore electronics, fashion and home essentials.
+            Discover great deals and enjoy a convenient experience.
+        </p>
+
+        <a href="#products">
+            <button class="primary">Explore Products</button>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- OFFER -->
+
+<section class="offer">
+
+    <h2>Special Shopping Experience!</h2>
+
+    <p>Find your favourite products at amazing prices.</p>
+
+    <a href="#products">
+        <button class="outline">Explore Now</button>
+    </a>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="section" id="contact">
+
+    <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>We would love to hear from you!</p>
+    </div>
+
+    <form class="contact-form" id="contactForm">
+
+        <label>Your Name</label>
+        <input type="text" placeholder="Enter your name" required>
+
+        <label>Email Address</label>
+        <input type="email" placeholder="Enter your email" required>
+
+        <label>Message</label>
+        <textarea rows="5" placeholder="Write your message" required></textarea>
+
+        <button type="submit" class="primary">Send Message</button>
+
+        <p id="contactMessage" class="message"></p>
+
+    </form>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>🛍 QuickShop</h2>
+
+    <p>Shop Smart. Live Better.</p>
+
+    <br>
+
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+
+    <p>© 2026 QuickShop. All Rights Reserved.</p>
+
+    <p>A demo static website hosted on AWS S3.</p>
+
+</footer>
+
+<!-- LOGIN MODAL -->
+
+<div class="modal" id="loginModal">
+
+    <div class="login-box">
+
+        <button class="close" onclick="closeModal('loginModal')">×</button>
+
+        <h2>Welcome Back!</h2>
+
+        <form id="loginForm">
+
+            <label>Email</label>
+            <input type="email" placeholder="Enter email" required>
+
+            <label>Password</label>
+            <input type="password" minlength="6" placeholder="Enter password" required>
+
+            <button type="submit" class="primary">Login</button>
+
+        </form>
+
+        <p id="loginMessage" class="message"></p>
+
+    </div>
+
+</div>
+
+<!-- SIGNUP MODAL -->
+
+<div class="modal" id="signupModal">
+
+    <div class="login-box">
+
+        <button class="close" onclick="closeModal('signupModal')">×</button>
+
+        <h2>Create Account</h2>
+
+        <form id="signupForm">
+
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter name" required>
+
+            <label>Email</label>
+            <input type="email" placeholder="Enter email" required>
+
+            <label>Password</label>
+            <input type="password" minlength="6" placeholder="Create password" required>
+
+            <button type="submit" class="primary">Sign Up</button>
+
+        </form>
+
+        <p id="signupMessage" class="message"></p>
+
+    </div>
+
+</div>
+
+<script>
+
+// PRODUCT DATA
+
+const products = [
+    {name:"Wireless Headphones", price:1499, emoji:"🎧", category:"Electronics"},
+    {name:"Smart Watch", price:2199, emoji:"⌚", category:"Electronics"},
+    {name:"Smartphone", price:12999, emoji:"📱", category:"Electronics"},
+    {name:"Bluetooth Speaker", price:999, emoji:"🔊", category:"Electronics"},
+    {name:"Sports Shoes", price:1799, emoji:"👟", category:"Fashion"},
+    {name:"Backpack", price:899, emoji:"🎒", category:"Fashion"},
+    {name:"Coffee Maker", price:2499, emoji:"☕", category:"Home"},
+    {name:"Desk Lamp", price:799, emoji:"💡", category:"Home"}
+];
+
+let cart = 0;
+let selectedCategory = "All";
+
+const productList = document.getElementById("productList");
+
+function displayProducts() {
+
+    productList.innerHTML = "";
+
+    const search = document.getElementById("searchInput");
+    const keyword = search ? search.value.toLowerCase() : "";
+
+    const filtered = products.filter(product => {
+        return (selectedCategory === "All" ||
+        product.category === selectedCategory) &&
+        product.name.toLowerCase().includes(keyword);
+    });
+
+    document.getElementById("emptyMessage").style.display =
+        filtered.length ? "none" : "block";
+
+    filtered.forEach((product) => {
+
+        const card = document.createElement("div");
+        card.className = "product";
+
+        card.innerHTML = `
+            <div class="product-img">${product.emoji}</div>
+            <div class="product-info">
+                <h3>${product.name}</h3>
+                <p>${product.category}</p>
+                <br>
+                <div class="price">₹${product.price.toLocaleString("en-IN")}</div>
+                <button class="add-btn">Add to Cart</button>
+            </div>
+        `;
+
+        card.querySelector(".add-btn").addEventListener("click", () => {
+            cart++;
+            document.getElementById("cartCount").innerText = cart;
+            alert(product.name + " added to cart!");
+        });
+
+        productList.appendChild(card);
+
+    });
+
+}
+
+// FILTER PRODUCTS
+
+document.querySelectorAll(".filter").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll(".filter").forEach(btn =>
+            btn.classList.remove("active"));
+
+        button.classList.add("active");
+
+        selectedCategory = button.dataset.category;
+
+        displayProducts();
+
+    });
+
+});
+
+function openModal(id) {
+    document.getElementById(id).style.display = "flex";
+}
+
+function closeModal(id) {
+    document.getElementById(id).style.display = "none";
+}
+
+// LOGIN
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    document.getElementById("loginMessage").innerText =
+        "Demo login form submitted successfully!";
+
+});
+
+// SIGNUP
+
+document.getElementById("signupForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    document.getElementById("signupMessage").innerText =
+        "Demo signup form submitted successfully!";
+
+});
+
+// CONTACT
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    document.getElementById("contactMessage").innerText =
+        "Thank you! Your demo message is ready.";
+
+    this.reset();
+
+});
+
+// INITIALIZE
+
+displayProducts();
+
+</script>
+
+</body>
+</html>
